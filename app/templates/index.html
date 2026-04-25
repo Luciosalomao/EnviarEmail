@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar E-mail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Enviar E-mail</h1>
+            <p>Preencha o formulario abaixo para enviar um e-mail</p>
+        </div>
+
+        <div class="form-container">
+            <form method="POST" action="/">
+                <div class="form-group">
+                    <label for="nome">Nome do Destinatario</label>
+                    <input type="text" id="nome" name="nome" placeholder="Ex: Joao Silva" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail do Destinatario</label>
+                    <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="assunto">Assunto</label>
+                    <input type="text" id="assunto" name="assunto" placeholder="Assunto do e-mail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" placeholder="Digite sua mensagem aqui..." required></textarea>
+                </div>
+
+                <button type="submit">Enviar E-mail</button>
+            </form>
+
+            {% if mensagem %}
+            <div class="mensagem {% if sucesso %}sucesso{% else %}erro{% endif %}">
+                {{ mensagem }}
+            </div>
+            {% endif %}
+
+            <div class="info">
+                <p>Seu e-mail sera enviado usando a API luciosalomao</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
